@@ -3,7 +3,7 @@ import { getWorks } from "../src/lib/actions";
 import { SITE_URL } from "../src/lib/seo";
 
 // Update this date when the static pages' content meaningfully changes.
-const STATIC_LAST_MODIFIED = new Date("2026-10-12");
+const STATIC_LAST_MODIFIED = new Date("2026-11-30");
 
 type StaticRoute = Pick<
   MetadataRoute.Sitemap[number],

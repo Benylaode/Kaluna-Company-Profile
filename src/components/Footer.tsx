@@ -103,8 +103,8 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li className="group">
-                  <Link href="#" className="inline-flex items-center gap-1.5 transition-colors hover:text-[#299EED]">
-                    <span>Download Company Profile</span>
+                  <Link href="/contact" className="inline-flex items-center gap-1.5 transition-colors hover:text-[#299EED]">
+                    <span>Request Company Profile</span>
                     <svg 
                       className="h-3 w-3 transform transition-transform group-hover:translate-x-0.5 shrink-0" 
                       fill="none" 

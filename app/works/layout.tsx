@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import JsonLd from "../../src/components/JsonLd";
 
 const siteUrl = "https://www.kalunatechnology.com";
+const pageTitle = "Our Works – Smart IoT Systems & Telemetry Case Studies";
 const description =
   "Jelajahi portofolio dan case studies Smart IoT System, fleet telemetry (MyBOS), dan otomasi industri Kaluna Technology.";
 
 export const metadata: Metadata = {
-  title: "Our Works – Smart IoT Systems & Telemetry Case Studies",
+  title: pageTitle,
   description,
+  keywords: [
+    "Portofolio Smart IoT",
+    "MyBOS IoT Case Study",
+    "Fleet Telemetry Portfolio",
+    "Industrial Automation Projects",
+    "Kaluna Technology Works",
+  ],
   alternates: { canonical: "/works" },
   robots: {
     index: true,
@@ -24,13 +32,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "/works",
     siteName: "Kaluna Technology",
-    title: "Our Works | Kaluna Technology",
+    title: `${pageTitle} | Kaluna Technology`,
     description,
-    images: [{ url: "/seo/kaluna-og.jpg", width: 1200, height: 630, alt: "Kaluna Technology Works and Case Studies" }],
+    images: [{ url: "/seo/kaluna-og.jpg", width: 1200, height: 630, alt: "Kaluna Technology Smart IoT Works and Case Studies" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Our Works | Kaluna Technology",
+    title: `${pageTitle} | Kaluna Technology`,
     description,
     images: ["/seo/kaluna-og.jpg"],
   },

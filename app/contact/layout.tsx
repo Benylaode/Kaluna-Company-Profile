@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import JsonLd from "../../src/components/JsonLd";
 
 const siteUrl = "https://www.kalunatechnology.com";
+const pageTitle = "Contact Us – Smart IoT & Automation Consultation";
 const description =
   "Hubungi Kaluna Technology untuk konsultasi Smart IoT System, fleet telemetry, otomasi industri, dan integrasi hardware perusahaan.";
 
 export const metadata: Metadata = {
-  title: "Contact Us – Smart IoT & Automation Consultation",
+  title: pageTitle,
   description,
+  keywords: [
+    "Kontak Kaluna Technology",
+    "Konsultasi Smart IoT Indonesia",
+    "Penawaran Fleet Telemetry",
+    "Industrial Automation Jakarta",
+  ],
   alternates: { canonical: "/contact" },
   robots: {
     index: true,
@@ -24,13 +31,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "/contact",
     siteName: "Kaluna Technology",
-    title: "Contact Us | Kaluna Technology",
+    title: `${pageTitle} | Kaluna Technology`,
     description,
-    images: [{ url: "/seo/kaluna-og.jpg", width: 1200, height: 630, alt: "Contact Kaluna Technology" }],
+    images: [{ url: "/seo/kaluna-og.jpg", width: 1200, height: 630, alt: "Contact Kaluna Technology - Smart IoT Consultation" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us | Kaluna Technology",
+    title: `${pageTitle} | Kaluna Technology`,
     description,
     images: ["/seo/kaluna-og.jpg"],
   },

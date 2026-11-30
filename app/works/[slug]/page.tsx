@@ -354,8 +354,8 @@ export async function generateMetadata({
       project.client,
       project.category,
       "Kaluna Technology Case Study",
-      "Web Engineering Case Study",
-      "Custom Web Development",
+      "Smart IoT Case Study",
+      "Industrial Telemetry & Automation",
     ],
     alternates: {
       canonical: `/works/${slug}`,

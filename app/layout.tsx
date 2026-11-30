@@ -72,8 +72,20 @@ export const metadata: Metadata = {
     },
   },
 
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+  },
+
+  appleWebApp: {
+    capable: true,
+    title: "Kaluna Technology",
+    statusBarStyle: "black-translucent",
+  },
+
   openGraph: {
     type: "website",
+    locale: "id_ID",
+    alternateLocale: ["en_US"],
     url: "/",
     siteName: "Kaluna Technology",
     title: siteTitle,
@@ -83,7 +95,8 @@ export const metadata: Metadata = {
         url: "/seo/kaluna-og.jpg",
         width: 1200,
         height: 630,
-        alt: "Kaluna Technology - Web Engineering & Digital Solutions",
+        alt: "Kaluna Technology - Smart IoT System & Industrial Telemetry Solutions",
+        type: "image/jpeg",
       },
     ],
   },
@@ -174,9 +187,10 @@ const structuredData = {
       })),
     },
     {
-      "@type": "Organization",
+      "@type": ["Organization", "Corporation"],
       "@id": `${siteUrl}/#organization`,
       name: "Kaluna Technology",
+      legalName: "PT Sinergi Muda Arsa",
       alternateName: ["Kaluna Tech", "kalunatechnology.com"],
       url: `${siteUrl}/`,
       image: `${siteUrl}/seo/kaluna-logo-square.png`,
@@ -190,6 +204,15 @@ const structuredData = {
       },
       description: siteDescription,
       email: "corporate@kalunatechnology.com",
+      telephone: "+62-823-4293-9843",
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+62-823-4293-9843",
+        email: "corporate@kalunatechnology.com",
+        contactType: "sales",
+        areaServed: "ID",
+        availableLanguage: ["Indonesian", "English"],
+      },
       parentOrganization: {
         "@type": "Organization",
         "@id": "https://www.arsalynk.com/#organization",
@@ -226,6 +249,13 @@ const structuredData = {
         "Enterprise System Integration",
         "Low-Latency MQTT Streaming",
         "Time-Series Telemetry Analytics",
+      ],
+      serviceType: [
+        "Smart IoT System Architecture",
+        "Connected Asset & Fleet Telemetry",
+        "Industrial Automation & Edge Computing",
+        "Smart Facility & Energy Management",
+        "Real-Time Sensor & MQTT Telemetry",
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",

@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import JsonLd from "../../src/components/JsonLd";
 
 const siteUrl = "https://www.kalunatechnology.com";
+const pageTitle = "Our Services – Smart IoT System & Industrial Automation";
 const description =
   "Kaluna Technology menyediakan layanan Smart IoT System komprehensif, otomasi industri, fleet telemetry, dan integrasi hardware edge computing untuk perusahaan modern.";
 
 export const metadata: Metadata = {
-  title: "Our Services – Smart IoT System & Industrial Automation",
+  title: pageTitle,
   description,
+  keywords: [
+    "Layanan Smart IoT System",
+    "Industrial Automation Indonesia",
+    "Fleet Telemetry Services",
+    "Edge Computing Integration",
+    "Kaluna Technology Services",
+  ],
   alternates: { canonical: "/services" },
   robots: {
     index: true,
@@ -24,13 +32,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "/services",
     siteName: "Kaluna Technology",
-    title: "Our Services | Kaluna Technology",
+    title: `${pageTitle} | Kaluna Technology`,
     description,
-    images: [{ url: "/seo/kaluna-og.jpg", width: 1200, height: 630, alt: "Kaluna Technology Services" }],
+    images: [{ url: "/seo/kaluna-og.jpg", width: 1200, height: 630, alt: "Kaluna Technology Smart IoT Services" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Our Services | Kaluna Technology",
+    title: `${pageTitle} | Kaluna Technology`,
     description,
     images: ["/seo/kaluna-og.jpg"],
   },
@@ -59,6 +67,16 @@ export default function ServiceLayout({ children }: Readonly<{ children: React.R
         about: { "@id": `${siteUrl}/#organization` },
         breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
         inLanguage: "id-ID",
+      },
+      {
+        "@type": "Service",
+        "@id": `${canonicalUrl}#service`,
+        name: "Smart IoT System & Industrial Automation",
+        description,
+        serviceType: "Smart IoT System, Fleet Telemetry & Industrial Automation",
+        provider: { "@id": `${siteUrl}/#organization` },
+        areaServed: { "@type": "Country", name: "Indonesia" },
+        url: canonicalUrl,
       },
     ],
   };

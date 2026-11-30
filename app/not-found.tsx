@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../src/components/Navbar";
 import Footer from "../src/components/Footer";
 import Magnetic from "../src/components/Magnetic";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function NotFound() {
   return (
@@ -21,7 +30,7 @@ export default function NotFound() {
           </div>
 
           <p className="text-base text-[#4B5563] mb-8 leading-relaxed">
-            The page you are looking for might have been removed, had its name changed, or is temporarily unavailable. Let's get you back on track.
+            The page you are looking for might have been removed, had its name changed, or is temporarily unavailable. Let&apos;s get you back on track.
           </p>
 
           <div className="flex flex-wrap gap-4 justify-center">

@@ -26,7 +26,7 @@ export default function ServiceDashboardHeroBanner({
 }: ServiceDashboardHeroBannerProps) {
   const displayDesc =
     description ||
-    "We engineer enterprise software, integrated ERP platforms, web applications, and scalable digital solutions for modern business operations in Indonesia.";
+    "We engineer Smart IoT systems, industrial automation, real-time fleet telemetry, and connected enterprise solutions for modern operations in Indonesia.";
 
   return (
     <section
