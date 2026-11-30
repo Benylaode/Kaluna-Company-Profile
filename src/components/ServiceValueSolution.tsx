@@ -138,7 +138,7 @@ export default function ServiceValueSolution() {
 
         {/* Full Background Card Layout matching reference (14:6 Aspect Ratio) */}
         <div className="kaluna-container">
-          <div className="relative w-full aspect-[14/6] min-h-[352px] sm:min-h-[396px] md:min-h-[440px] lg:min-h-[485px] rounded-[24px] md:rounded-[32px] border border-white/10 shadow-2xl overflow-hidden flex flex-col justify-between p-5 sm:p-7 md:p-9 lg:p-11 bg-[#0E2A54]">
+          <div className="relative w-full aspect-[14/6] min-h-[352px] sm:min-h-[396px] md:min-h-[440px] lg:min-h-[485px] rounded-[24px] md:rounded-[32px] border border-white/10 shadow-[0_12px_32px_rgba(4,16,38,0.32)] overflow-hidden flex flex-col justify-between p-5 sm:p-7 md:p-9 lg:p-11 bg-[#0E2A54]">
             
             {/* Full background images */}
             {valueItems.map((item, index) => (
@@ -147,15 +147,19 @@ export default function ServiceValueSolution() {
                 src={item.image}
                 alt={item.title}
                 className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
-                  index === activeIndex ? "opacity-100 z-0" : "opacity-0 z-0 pointer-events-none"
+                  index === activeIndex ? "opacity-75 z-0" : "opacity-0 z-0 pointer-events-none"
                 }`}
               />
             ))}
 
-            {/* Subtle left-side dark gradient overlay for text readability */}
+            {/* Clean full-card gradient scrim for crisp text & control readability */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(14,42,84,0.85)_0%,rgba(14,42,84,0.45)_50%,rgba(14,42,84,0)_80%)] md:w-[65%]"
+              className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(8,26,56,0.96)_0%,rgba(8,26,56,0.88)_42%,rgba(11,34,72,0.58)_74%,rgba(11,34,72,0.28)_100%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(8,26,56,0.08)_0%,rgba(8,26,56,0.16)_65%,rgba(8,26,56,0.72)_100%)]"
             />
 
             {/* Content Container: Vertically Centered Left-Aligned Text */}
