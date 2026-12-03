@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useId, useMemo, useState, useRef } from "react";
-import { Cpu, Radio, Activity, Wifi } from "lucide-react";
+import Link from "next/link";
+import { Cpu, Radio, Activity, Wifi, ArrowRight } from "lucide-react";
 
 export interface ServiceData {
   id?: number;
@@ -412,13 +413,22 @@ export default function OurServices({ services }: { services?: ServiceData[] }) 
             </div>
 
             {/* Bottom Left Floating White Card matching input_file_0.png */}
-            <div className="mt-1 sm:mt-2 bg-white rounded-[20px] sm:rounded-[24px] p-5 sm:p-6 md:p-7 shadow-2xl flex items-center gap-4 sm:gap-6 max-w-[760px] w-full">
-              <div className="shrink-0 flex items-center justify-center">
-                <SparkleIcon className="w-10 h-10 sm:w-12 sm:h-12" />
+            <div className="mt-1 sm:mt-2 bg-white rounded-[20px] sm:rounded-[24px] p-5 sm:p-6 md:p-7 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 max-w-[760px] w-full">
+              <div className="flex items-center gap-4 sm:gap-6">
+                <div className="shrink-0 flex items-center justify-center">
+                  <SparkleIcon className="w-10 h-10 sm:w-12 sm:h-12" />
+                </div>
+                <p className="text-[#0E2A54] text-[13px] sm:text-[15px] md:text-[16px] font-medium leading-[1.45]">
+                  We eliminate operational blind spots by bridging physical machinery, telemetry sensors, and control rooms into unified real-time data streams, giving leadership complete operational visibility.
+                </p>
               </div>
-              <p className="text-[#0E2A54] text-[13px] sm:text-[15px] md:text-[16px] font-medium leading-[1.45]">
-                We eliminate operational blind spots by bridging physical machinery, telemetry sensors, and control rooms into unified real-time data streams, giving leadership complete operational visibility.
-              </p>
+              <Link
+                href="/services"
+                className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#0E2A54] px-4 py-2.5 text-xs sm:text-sm font-medium text-white transition-colors hover:bg-[#1B4A8B]"
+              >
+                <span>Explore Services</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
 
             {/* Mobile Podium artwork placement */}

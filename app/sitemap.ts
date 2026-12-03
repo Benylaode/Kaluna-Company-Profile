@@ -3,7 +3,7 @@ import { getWorks } from "../src/lib/actions";
 import { SITE_URL } from "../src/lib/seo";
 
 // Update this date when the static pages' content meaningfully changes.
-const STATIC_LAST_MODIFIED = new Date("2026-11-30");
+const STATIC_LAST_MODIFIED = new Date("2026-12-03");
 
 type StaticRoute = Pick<
   MetadataRoute.Sitemap[number],
@@ -12,10 +12,10 @@ type StaticRoute = Pick<
 
 const staticRouteDefs: StaticRoute[] = [
   { url: SITE_URL, changeFrequency: "weekly", priority: 1.0 },
-  { url: `${SITE_URL}/services`, changeFrequency: "monthly", priority: 0.9 },
+  { url: `${SITE_URL}/services`, changeFrequency: "weekly", priority: 0.9 },
   { url: `${SITE_URL}/works`, changeFrequency: "weekly", priority: 0.9 },
-  { url: `${SITE_URL}/who-we-are`, changeFrequency: "monthly", priority: 0.8 },
-  { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.8 },
+  { url: `${SITE_URL}/who-we-are`, changeFrequency: "weekly", priority: 0.9 },
+  { url: `${SITE_URL}/contact`, changeFrequency: "weekly", priority: 0.9 },
 ];
 
 const staticRoutes: MetadataRoute.Sitemap = staticRouteDefs.map((route) => ({

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Button from "./ui/Button";
 
 export interface HeroProjectData {
@@ -16,7 +16,6 @@ export interface HeroProjectData {
 export default function Hero({ projects }: { projects?: HeroProjectData[] }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const slideDuration = 4000;
-  const router = useRouter();
 
   // Pemetaan poin-poin fitur ke gambar proyek IoT yang sesuai dari Arsalynk
   const featurePoints = [
@@ -157,12 +156,13 @@ export default function Hero({ projects }: { projects?: HeroProjectData[] }) {
           </p>
 
           <div className="hero-animate-buttons mt-5 flex flex-col gap-3">
-            <Button
-              variant="primary-white"
-              label="Consult Your IoT Project"
-              onClick={() => router.push("/contact")}
-              className="w-full bg-white hover:bg-[#DDEEFF] text-[#0E2A54] border-0"
-            />
+            <Link href="/contact" className="w-full">
+              <Button
+                variant="primary-white"
+                label="Consult Your IoT Project"
+                className="w-full bg-white hover:bg-[#DDEEFF] text-[#0E2A54] border-0"
+              />
+            </Link>
 
             <Button
               variant="secondary"
@@ -197,11 +197,12 @@ export default function Hero({ projects }: { projects?: HeroProjectData[] }) {
           </p>
 
           <div className="hero-animate-buttons flex items-center gap-4">
-            <Button
-              variant="primary"
-              label="Consult Your IoT Project"
-              onClick={() => router.push("/contact")}
-            />
+            <Link href="/contact">
+              <Button
+                variant="primary"
+                label="Consult Your IoT Project"
+              />
+            </Link>
 
             <Button
               variant="secondary"

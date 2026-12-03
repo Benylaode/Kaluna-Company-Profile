@@ -334,7 +334,7 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found | Kaluna Technology",
+      title: "Project Not Found",
       robots: {
         index: false,
         follow: false,

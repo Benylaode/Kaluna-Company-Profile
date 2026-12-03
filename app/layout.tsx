@@ -3,6 +3,16 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import WhatsAppButton from "../src/components/WhatsAppButton";
 import WebKitBackgroundPreloader from "../src/components/WebKitBackgroundPreloader";
+import JsonLd from "../src/components/JsonLd";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_DESCRIPTION,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+  buildSiteNavigationElementJsonLd,
+} from "../src/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,10 +28,9 @@ const geistMono = Geist_Mono({
   preload: false,
 });
 
-const siteUrl = "https://www.kalunatechnology.com";
-const siteTitle = "Kaluna Technology | Smart IoT System & Industrial Telemetry Solutions";
-const siteDescription =
-  "Kaluna Technology menghadirkan layanan Smart IoT System komprehensif, otomasi industri, fleet telemetry, dan manajemen sensor real-time untuk perusahaan modern di Indonesia.";
+const siteUrl = SITE_URL;
+const siteTitle = `${SITE_NAME} | ${SITE_TAGLINE}`;
+const siteDescription = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -128,187 +137,12 @@ export const metadata: Metadata = {
   },
 };
 
-const sitelinksNavigation = [
-  {
-    name: "Our Works",
-    url: `${siteUrl}/works`,
-    description: "Portofolio proyek, studi kasus Smart IoT System, dan implementasi fleet telemetry Kaluna Technology.",
-  },
-  {
-    name: "Our Services",
-    url: `${siteUrl}/services`,
-    description: "Layanan Smart IoT System komprehensif, otomasi industri, dan integrasi hardware edge computing.",
-  },
-  {
-    name: "Who We Are",
-    url: `${siteUrl}/who-we-are`,
-    description: "Profil Kaluna Technology, visi, tim embedded engineering, dan ekosistem Arsalynk.",
-  },
-  {
-    name: "Contact Us",
-    url: `${siteUrl}/contact`,
-    description: "Konsultasi teknis, penawaran harga, dan diskusi kebutuhan proyek IoT & otomasi industri.",
-  },
-];
-
-const structuredData = {
+const rootSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "ItemList",
-      "@id": `${siteUrl}/#navigation`,
-      name: "Kaluna Technology Main Navigation",
-      numberOfItems: sitelinksNavigation.length,
-      itemListElement: sitelinksNavigation.map((item, index) => ({
-        "@type": "SiteNavigationElement",
-        position: index + 1,
-        name: item.name,
-        url: item.url,
-        description: item.description,
-      })),
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: `${siteUrl}/`,
-      name: "Kaluna Technology",
-      alternateName: ["Kaluna Tech", "kalunatechnology.com", "Kaluna"],
-      description: siteDescription,
-      inLanguage: "id-ID",
-      publisher: {
-        "@id": `${siteUrl}/#organization`,
-      },
-      hasPart: sitelinksNavigation.map((item) => ({
-        "@type": "WebPage",
-        "@id": `${item.url}#webpage`,
-        name: item.name,
-        url: item.url,
-        description: item.description,
-      })),
-    },
-    {
-      "@type": ["Organization", "Corporation"],
-      "@id": `${siteUrl}/#organization`,
-      name: "Kaluna Technology",
-      legalName: "PT Sinergi Muda Arsa",
-      alternateName: ["Kaluna Tech", "kalunatechnology.com"],
-      url: `${siteUrl}/`,
-      image: `${siteUrl}/seo/kaluna-logo-square.png`,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/seo/kaluna-logo-square.png`,
-        contentUrl: `${siteUrl}/seo/kaluna-logo-square.png`,
-        width: 512,
-        height: 512,
-        caption: "Kaluna Technology",
-      },
-      description: siteDescription,
-      email: "corporate@kalunatechnology.com",
-      telephone: "+62-823-4293-9843",
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+62-823-4293-9843",
-        email: "corporate@kalunatechnology.com",
-        contactType: "sales",
-        areaServed: "ID",
-        availableLanguage: ["Indonesian", "English"],
-      },
-      parentOrganization: {
-        "@type": "Organization",
-        "@id": "https://www.arsalynk.com/#organization",
-        name: "Arsalynk",
-        legalName: "PT Sinergi Muda Arsa",
-        url: "https://www.arsalynk.com/",
-      },
-      areaServed: [
-        {
-          "@type": "Country",
-          name: "Indonesia",
-        },
-      ],
-      sameAs: [
-        "https://www.instagram.com/kalunatechnology/",
-        "https://www.linkedin.com/company/kalunatechnology/",
-        "https://www.youtube.com/channel/UCovhihQGMo4m6IkkyUbU3bQ",
-      ],
-      address: {
-        "@type": "PostalAddress",
-        streetAddress:
-          "Menara Rajawali, 26th Floor, Jl. DR. Ide Anak Agung Gde Agung",
-        addressLocality: "Jakarta Selatan",
-        addressRegion: "DKI Jakarta",
-        postalCode: "12950",
-        addressCountry: "ID",
-      },
-      knowsAbout: [
-        "Smart IoT Systems",
-        "Connected Operational IoT Ecosystem",
-        "Fleet Telemetry and Asset Tracking",
-        "Industrial Automation & Edge Computing",
-        "Smart Facility & Energy Management",
-        "Enterprise System Integration",
-        "Low-Latency MQTT Streaming",
-        "Time-Series Telemetry Analytics",
-      ],
-      serviceType: [
-        "Smart IoT System Architecture",
-        "Connected Asset & Fleet Telemetry",
-        "Industrial Automation & Edge Computing",
-        "Smart Facility & Energy Management",
-        "Real-Time Sensor & MQTT Telemetry",
-      ],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Kaluna Technology Services",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Smart IoT System Architecture",
-              url: `${siteUrl}/services`,
-              provider: { "@id": `${siteUrl}/#organization` },
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Connected Asset & Fleet Telemetry (MyBOS)",
-              url: `${siteUrl}/services`,
-              provider: { "@id": `${siteUrl}/#organization` },
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Industrial Automation & Edge Computing",
-              url: `${siteUrl}/services`,
-              provider: { "@id": `${siteUrl}/#organization` },
-            },
-          },
-        ],
-      },
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${siteUrl}/#webpage`,
-      url: `${siteUrl}/`,
-      name: siteTitle,
-      description: siteDescription,
-      isPartOf: { "@id": `${siteUrl}/#website` },
-      about: { "@id": `${siteUrl}/#organization` },
-      mainEntity: { "@id": `${siteUrl}/#organization` },
-      inLanguage: "id-ID",
-      hasPart: sitelinksNavigation.map((item) => ({
-        "@type": "WebPage",
-        "@id": `${item.url}#webpage`,
-        name: item.name,
-        url: item.url,
-        description: item.description,
-      })),
-    },
+    buildOrganizationJsonLd(),
+    buildWebSiteJsonLd(),
+    ...buildSiteNavigationElementJsonLd(),
   ],
 };
 
@@ -329,12 +163,6 @@ export default function RootLayout({
         />
         <link rel="dns-prefetch" href="//images.unsplash.com" />
         <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-          }}
-        />
         <script
           id="apple-webkit-safe-mode"
           dangerouslySetInnerHTML={{
@@ -361,6 +189,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col relative" style={{ backgroundColor: "#ffffff", color: "#171717" }}>
+        <JsonLd id="root-entity-graph" data={rootSchema} />
         <div className="flex-1 flex flex-col">
           {children}
         </div>
