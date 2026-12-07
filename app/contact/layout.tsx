@@ -4,7 +4,7 @@ import JsonLd from "../../src/components/JsonLd";
 const siteUrl = "https://www.kalunatechnology.com";
 const pageTitle = "Contact Us – Smart IoT & Automation Consultation";
 const description =
-  "Hubungi Kaluna Technology untuk konsultasi Smart IoT System, fleet telemetry, otomasi industri, dan integrasi hardware perusahaan.";
+  "Contact Kaluna Technology for Smart IoT System consulting, fleet telemetry, industrial automation, and enterprise hardware integration.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -66,7 +66,7 @@ export default function ContactLayout({ children }: Readonly<{ children: React.R
         about: { "@id": `${siteUrl}/#organization` },
         mainEntity: { "@id": `${siteUrl}/#organization` },
         breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
-        inLanguage: "id-ID",
+        inLanguage: "en-US",
       },
     ],
   };

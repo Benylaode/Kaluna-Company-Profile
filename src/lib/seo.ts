@@ -2,37 +2,35 @@ export const SITE_URL = "https://www.kalunatechnology.com";
 export const SITE_NAME = "Kaluna Technology";
 export const SITE_TAGLINE = "Smart IoT System & Industrial Telemetry Solutions";
 export const SITE_DESCRIPTION =
-  "Kaluna Technology menghadirkan layanan Smart IoT System komprehensif, otomasi industri, fleet telemetry, dan manajemen sensor real-time untuk perusahaan modern di Indonesia.";
+  "Kaluna Technology delivers comprehensive Smart IoT Systems, industrial automation, fleet telemetry, and real-time sensor management for modern enterprises.";
 
 /**
- * Pilar Utama Navigasi Sitelinks Kaluna Technology (Google SERP Sitelinks).
- * Deskripsi ditulis ringkas (110–140 karakter) agar Google dapat menampilkannya
- * secara utuh sebagai snippet 2-baris di bawah judul sitelink tanpa terpotong (...).
+ * Core Sitelinks Navigation for Kaluna Technology (Google SERP Sitelinks).
  */
 export const SITE_NAVIGATION_ITEMS = [
   {
     name: "Our Works",
     href: "/works",
     description:
-      "Eksplorasi portofolio proyek, studi kasus Smart IoT System, implementasi fleet telemetry MyBOS, dan otomasi industri Kaluna Technology.",
+      "Explore Smart IoT System case studies, MyBOS fleet telemetry deployments, and industrial automation implementations by Kaluna Technology.",
   },
   {
     name: "Our Services",
     href: "/services",
     description:
-      "Layanan Smart IoT System komprehensif, otomasi industri, fleet telemetry, dan integrasi hardware edge computing untuk perusahaan modern.",
+      "Comprehensive Smart IoT System architecture, industrial automation, fleet telemetry, and edge computing hardware integration for enterprises.",
   },
   {
     name: "Who We Are",
     href: "/who-we-are",
     description:
-      "Mengenal profil Kaluna Technology, visi, tim embedded engineering, serta peran kami dalam ekosistem teknologi enterprise Arsalynk.",
+      "Learn about Kaluna Technology, our embedded engineering team, vision, and role within the Arsalynk enterprise technology ecosystem.",
   },
   {
     name: "Contact Us",
     href: "/contact",
     description:
-      "Konsultasikan kebutuhan Smart IoT System, fleet telemetry, penawaran harga, dan proyek otomasi industri bersama tim ahli Kaluna Technology.",
+      "Consult with Kaluna Technology engineers on Smart IoT Systems, fleet telemetry, hardware integration, and industrial automation projects.",
   },
 ] as const;
 
@@ -201,7 +199,7 @@ export function buildWebSiteJsonLd() {
     name: SITE_NAME,
     alternateName: ["Kaluna Tech", "kalunatechnology.com", "Kaluna"],
     description: SITE_DESCRIPTION,
-    inLanguage: "id-ID",
+    inLanguage: "en-US",
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },

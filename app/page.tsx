@@ -52,7 +52,7 @@ export default async function Home() {
           mainEntity: {
             "@id": `${SITE_URL}/#organization`,
           },
-          inLanguage: "id-ID",
+          inLanguage: "en-US",
         }}
       />
       <HashScroll />

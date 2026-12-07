@@ -302,7 +302,7 @@ export default function ContactPage() {
                 </h3>
 
                 <a
-                  href="mailto:kalunatechnology@gmail.com"
+                  href="mailto:corporate@kalunatechnology.com"
                   className="
                     mt-2.5
                     flex
@@ -319,7 +319,7 @@ export default function ContactPage() {
                   "
                 >
                   <Mail className="h-4 w-4 shrink-0" strokeWidth={2} />
-                  <span>kalunatechnology@gmail.com</span>
+                  <span>corporate@kalunatechnology.com</span>
                 </a>
               </div>
             </div>

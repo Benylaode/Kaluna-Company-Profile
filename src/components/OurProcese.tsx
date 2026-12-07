@@ -85,12 +85,22 @@ export default function OurProcese({ steps, title = "HOW WE DELIVER" }: OurProce
       }));
 
   const totalStepsCount = stepsToUse.length;
-  const [activeIndex, setActiveIndex] = useState(totalStepsCount);
+  const [isMounted, setIsMounted] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [paused, setPaused] = useState(false);
   const isResetting = useRef(false);
 
-  const extendedSteps = [...stepsToUse, ...stepsToUse, ...stepsToUse];
+  useEffect(() => {
+    setIsMounted(true);
+    setIsTransitioning(false);
+    setActiveIndex(totalStepsCount);
+  }, [totalStepsCount]);
+
+  // Render only 1 copy during SSR so Googlebot does not read steps 3x in HTML
+  const extendedSteps = isMounted
+    ? [...stepsToUse, ...stepsToUse, ...stepsToUse]
+    : stepsToUse;
 
   const nextSlide = () => {
     if (isResetting.current) return;
@@ -290,8 +300,7 @@ export default function OurProcese({ steps, title = "HOW WE DELIVER" }: OurProce
                 const isActive = index === activeIndex;
                 const displayId = String(realIndex + 1).padStart(2, "0");
                 // Only the middle copy is canonical; the rest exist for the loop effect.
-                const isCanonical =
-                  index >= totalStepsCount && index < totalStepsCount * 2;
+                const isCanonical = !isMounted || (index >= totalStepsCount && index < totalStepsCount * 2);
                 const TitleTag = isCanonical ? "h3" : "p";
 
                 return (

@@ -111,7 +111,7 @@ export default function Hero({ projects }: { projects?: HeroProjectData[] }) {
             <img
               key={slide.id}
               src={slide.image}
-              alt={`Kaluna portfolio ${index + 1}`}
+              alt=""
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
               decoding={index === 0 ? "sync" : "async"}
@@ -148,11 +148,11 @@ export default function Hero({ projects }: { projects?: HeroProjectData[] }) {
         </div>
 
         <div className="absolute inset-x-0 top-[300px] sm:top-[360px] px-5">
-          <h2 className="hero-animate-title text-[28px] sm:text-[36px] font-semibold leading-[1.14] tracking-[-0.02em] text-white">
+          <p role="heading" aria-level={2} className="hero-animate-title text-[28px] sm:text-[36px] font-semibold leading-[1.14] tracking-[-0.02em] text-white">
             Smart IoT System & Connected Operational Management.
-          </h2>
+          </p>
           <p className="hero-animate-text mt-3 sm:mt-4 text-sm sm:text-base leading-[1.6] tracking-[0.01em] text-white/95">
-            Layanan manajemen sistem komprehensif yang menghubungkan berbagai lini operasional perusahaan besar. Kami membantu menyederhanakan alur kerja yang kompleks, meningkatkan visibilitas data secara real-time, dan memastikan skalabilitas bisnis jangka panjang di era digital.
+            Comprehensive system management bridging physical assets, field sensors, and enterprise operations into unified real-time visibility to eliminate downtime and operational inefficiency.
           </p>
 
           <div className="hero-animate-buttons mt-5 flex flex-col gap-3">
@@ -193,7 +193,7 @@ export default function Hero({ projects }: { projects?: HeroProjectData[] }) {
           </h1>
 
           <p className="hero-animate-text max-w-[500px] text-base lg:text-[17px] leading-[1.6] text-[#4B5563]">
-            Layanan manajemen sistem komprehensif yang menghubungkan aset fisik, sensor lapangan, dan lini operasional perusahaan besar dalam satu visibilitas data real-time untuk mengeliminasi downtime dan inefisiensi.
+            Comprehensive system management bridging physical assets, field sensors, and enterprise operations into unified real-time visibility to eliminate downtime and operational inefficiency.
           </p>
 
           <div className="hero-animate-buttons flex items-center gap-4">
@@ -220,7 +220,7 @@ export default function Hero({ projects }: { projects?: HeroProjectData[] }) {
               <img
                 key={slide.id}
                 src={slide.image}
-                alt={`Kaluna Tech Portfolio ${index + 1}`}
+                alt={slide.tags[0]}
                 // Slide pertama = LCP element utama pada desktop
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : "low"}

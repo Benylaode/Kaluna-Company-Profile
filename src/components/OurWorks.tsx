@@ -62,12 +62,22 @@ const CARD_WIDTH_PX = 324; // 300px card width + 24px gap
 
 export default function OurWorks() {
   const totalStepsCount = WORK_STEPS.length;
-  const [activeIndex, setActiveIndex] = useState(totalStepsCount);
+  const [isMounted, setIsMounted] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [paused, setPaused] = useState(false);
   const isResetting = useRef(false);
 
-  const extendedSteps = [...WORK_STEPS, ...WORK_STEPS, ...WORK_STEPS];
+  useEffect(() => {
+    setIsMounted(true);
+    setIsTransitioning(false);
+    setActiveIndex(totalStepsCount);
+  }, [totalStepsCount]);
+
+  // Render only 1 copy during SSR so Googlebot does not read steps 3x in HTML
+  const extendedSteps = isMounted
+    ? [...WORK_STEPS, ...WORK_STEPS, ...WORK_STEPS]
+    : WORK_STEPS;
 
   const nextSlide = () => {
     if (isResetting.current) return;
@@ -266,8 +276,7 @@ export default function OurWorks() {
                 const displayId = String(realIndex + 1).padStart(2, "0");
                 // Only the middle copy is the canonical content; the others exist
                 // purely for the infinite-loop effect.
-                const isCanonical =
-                  index >= totalStepsCount && index < totalStepsCount * 2;
+                const isCanonical = !isMounted || (index >= totalStepsCount && index < totalStepsCount * 2);
                 const TitleTag = isCanonical ? "h3" : "p";
 
                 return (

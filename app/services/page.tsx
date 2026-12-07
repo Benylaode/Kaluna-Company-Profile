@@ -128,7 +128,7 @@ export default async function ServicePage() {
             category="Enterprise Smart IoT Solutions"
             titleLines={["Smart IoT System &", "Industrial Automation for"]}
             titleAccent="Modern Enterprises."
-            description="Layanan manajemen sistem komprehensif yang menghubungkan berbagai lini operasional perusahaan besar. Kami membantu menyederhanakan alur kerja yang kompleks, meningkatkan visibilitas data secara real-time, dan memastikan skalabilitas bisnis jangka panjang di era digital."
+            description="Comprehensive Smart IoT System management connecting physical assets, industrial PLCs, vehicle fleets, and distributed sensors into a unified real-time operational foundation."
             imageAlt="Smart IoT System telemetry dashboard"
           />
         </div>

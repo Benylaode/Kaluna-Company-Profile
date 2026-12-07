@@ -173,10 +173,10 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* Mobile Navigation Drawer (Full-page slide-over matching user image) */}
+      {/* Mobile Navigation Drawer (Mounted only when open to keep SSR <header> clean for crawlers) */}
+      {isMobileMenuOpen && (
       <div
-        className={`md:hidden fixed inset-0 z-50 bg-[#F4F9FF] flex flex-col justify-between p-6 overflow-y-auto transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0 pointer-events-none"
-          }`}
+        className="md:hidden fixed inset-0 z-50 bg-[#F4F9FF] flex flex-col justify-between p-6 overflow-y-auto transition-all duration-300 ease-in-out translate-x-0 opacity-100"
       >
 
         <div>
@@ -272,10 +272,10 @@ export default function Navbar() {
 
           {/* Email Box */}
           <a
-            href="mailto:kalunatechnology@gmail.com"
+            href="mailto:corporate@kalunatechnology.com"
             className="flex items-center justify-between w-full h-12 px-6 rounded-full border border-gray-200 bg-white text-sm font-semibold text-[#0E2A54] hover:bg-gray-50 transition-colors"
           >
-            <span>kalunatechnology@gmail.com</span>
+            <span>corporate@kalunatechnology.com</span>
             <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#299EED] text-white">
               <Mail size={14} />
             </div>
@@ -301,6 +301,7 @@ export default function Navbar() {
         </div>
 
       </div>
+      )}
 
       <ContactPopup
         isOpen={isContactOpen}

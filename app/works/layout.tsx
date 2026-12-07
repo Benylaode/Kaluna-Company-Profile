@@ -4,7 +4,7 @@ import JsonLd from "../../src/components/JsonLd";
 const siteUrl = "https://www.kalunatechnology.com";
 const pageTitle = "Our Works – Smart IoT Systems & Telemetry Case Studies";
 const description =
-  "Jelajahi portofolio dan case studies Smart IoT System, fleet telemetry (MyBOS), dan otomasi industri Kaluna Technology.";
+  "Explore Kaluna Technology's Smart IoT System portfolio, MyBOS fleet telemetry case studies, and industrial automation deployments.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -66,7 +66,7 @@ export default function WorksLayout({ children }: Readonly<{ children: React.Rea
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#organization` },
         breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
-        inLanguage: "id-ID",
+        inLanguage: "en-US",
       },
     ],
   };

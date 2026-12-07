@@ -4,7 +4,7 @@ import JsonLd from "../../src/components/JsonLd";
 const siteUrl = "https://www.kalunatechnology.com";
 const pageTitle = "Who We Are – Smart IoT & Automation Ecosystem";
 const description =
-  "Kenali Kaluna Technology, penyedia solusi Smart IoT System, industrial automation, dan fleet telemetry terpercaya dalam ekosistem Arsalynk.";
+  "Meet Kaluna Technology, an enterprise Smart IoT System, industrial automation, and fleet telemetry engineering unit within the Arsalynk ecosystem.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -68,7 +68,7 @@ export default function WhoWeAreLayout({ children }: Readonly<{ children: React.
         about: { "@id": `${siteUrl}/#organization` },
         mainEntity: { "@id": `${siteUrl}/#organization` },
         breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
-        inLanguage: "id-ID",
+        inLanguage: "en-US",
       },
     ],
   };

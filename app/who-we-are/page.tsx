@@ -305,7 +305,7 @@ const expertise = [
                   lg:order-none
                 "
               >
-                Layanan manajemen sistem komprehensif yang menghubungkan berbagai lini operasional perusahaan besar. Kami membantu menyederhanakan alur kerja yang kompleks, meningkatkan visibilitas data secara real-time, dan memastikan skalabilitas bisnis jangka panjang di era digital.
+                Comprehensive Smart IoT System engineering connecting physical machinery, commercial fleets, and enterprise operations with real-time data visibility and long-term operational scalability.
               </p>
             </div>
           </div>

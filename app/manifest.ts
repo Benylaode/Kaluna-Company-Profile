@@ -5,13 +5,13 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Kaluna Technology - Smart IoT System & Industrial Telemetry",
     short_name: "Kaluna Technology",
     description:
-      "Smart IoT System, fleet telemetry, otomasi industri, dan manajemen sensor real-time untuk bisnis modern.",
+      "Smart IoT System, fleet telemetry, industrial automation, and real-time sensor management for modern enterprises.",
     start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#0E2A54",
-    lang: "id",
+    lang: "en",
     dir: "ltr",
     categories: ["business", "productivity", "technology"],
     icons: [

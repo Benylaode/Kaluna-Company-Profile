@@ -4,7 +4,7 @@ import JsonLd from "../../src/components/JsonLd";
 const siteUrl = "https://www.kalunatechnology.com";
 const pageTitle = "Our Services – Smart IoT System & Industrial Automation";
 const description =
-  "Kaluna Technology menyediakan layanan Smart IoT System komprehensif, otomasi industri, fleet telemetry, dan integrasi hardware edge computing untuk perusahaan modern.";
+  "Kaluna Technology delivers comprehensive Smart IoT Systems, industrial automation, fleet telemetry, and edge computing hardware integration for modern enterprises.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -66,7 +66,7 @@ export default function ServiceLayout({ children }: Readonly<{ children: React.R
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#organization` },
         breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
-        inLanguage: "id-ID",
+        inLanguage: "en-US",
       },
       {
         "@type": "Service",
