@@ -38,21 +38,35 @@ export default async function Home() {
         id="home-webpage-schema"
         data={{
           "@context": "https://schema.org",
-          "@type": "WebPage",
-          "@id": `${SITE_URL}/#webpage`,
-          name: `${SITE_NAME} — ${SITE_TAGLINE}`,
-          description: SITE_DESCRIPTION,
-          url: `${SITE_URL}/`,
-          isPartOf: {
-            "@id": `${SITE_URL}/#website`,
-          },
-          about: {
-            "@id": `${SITE_URL}/#organization`,
-          },
-          mainEntity: {
-            "@id": `${SITE_URL}/#organization`,
-          },
-          inLanguage: "en-US",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${SITE_URL}/#breadcrumb`,
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              ],
+            },
+            {
+              "@type": "WebPage",
+              "@id": `${SITE_URL}/#webpage`,
+              name: `${SITE_NAME} — ${SITE_TAGLINE}`,
+              description: SITE_DESCRIPTION,
+              url: `${SITE_URL}/`,
+              isPartOf: {
+                "@id": `${SITE_URL}/#website`,
+              },
+              about: {
+                "@id": `${SITE_URL}/#organization`,
+              },
+              mainEntity: {
+                "@id": `${SITE_URL}/#organization`,
+              },
+              breadcrumb: {
+                "@id": `${SITE_URL}/#breadcrumb`,
+              },
+              inLanguage: "en-US",
+            },
+          ],
         }}
       />
       <HashScroll />

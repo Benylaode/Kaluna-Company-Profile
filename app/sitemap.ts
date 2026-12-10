@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { getWorks } from "../src/lib/actions";
 import { SITE_URL } from "../src/lib/seo";
 
-// Update this date when the static pages' content meaningfully changes.
-const STATIC_LAST_MODIFIED = new Date("2026-12-03");
+// Regenerate hourly so newly added works show up without a redeploy.
+export const revalidate = 3600;
 
 type StaticRoute = Pick<
   MetadataRoute.Sitemap[number],
@@ -18,20 +18,18 @@ const staticRouteDefs: StaticRoute[] = [
   { url: `${SITE_URL}/contact`, changeFrequency: "weekly", priority: 0.9 },
 ];
 
-const staticRoutes: MetadataRoute.Sitemap = staticRouteDefs.map((route) => ({
-  ...route,
-  lastModified: STATIC_LAST_MODIFIED,
-}));
-
-// Regenerate hourly so newly added works show up without a redeploy.
-export const revalidate = 3600;
-
 function toAbsoluteUrl(src: string): string {
   if (/^https?:\/\//i.test(src)) return src;
   return `${SITE_URL}${src.startsWith("/") ? "" : "/"}${src}`;
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
+  const staticRoutes: MetadataRoute.Sitemap = staticRouteDefs.map((route) => ({
+    ...route,
+    lastModified: now,
+  }));
+
   let workRoutes: MetadataRoute.Sitemap = [];
 
   try {
@@ -45,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified:
             parsed && !Number.isNaN(parsed.getTime())
               ? parsed
-              : STATIC_LAST_MODIFIED,
+              : now,
           changeFrequency: "monthly" as const,
           priority: 0.8,
           images: (work.images ?? []).slice(0, 10).map(toAbsoluteUrl),

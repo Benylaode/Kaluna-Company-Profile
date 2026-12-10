@@ -58,7 +58,7 @@ export default function WorksLayout({ children }: Readonly<{ children: React.Rea
         ],
       },
       {
-        "@type": "CollectionPage",
+        "@type": ["CollectionPage", "WebPage"],
         "@id": `${canonicalUrl}#webpage`,
         url: canonicalUrl,
         name: "Our Works | Kaluna Technology",

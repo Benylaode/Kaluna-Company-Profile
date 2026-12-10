@@ -40,14 +40,18 @@ export type BreadcrumbItem = {
   path: string;
 };
 
-/** Builds a schema.org BreadcrumbList. Home is always prepended. */
+/** Builds a schema.org BreadcrumbList. Home is always prepended unless already first. */
 export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
-  const all: BreadcrumbItem[] = [{ name: "Home", path: "/" }, ...items];
+  const hasHome = items[0]?.path === "/";
+  const all: BreadcrumbItem[] = hasHome
+    ? items
+    : [{ name: "Home", path: "/" }, ...items];
+  const lastPath = all[all.length - 1]?.path ?? "/";
+  const baseUrl = `${SITE_URL}${lastPath === "/" ? "" : lastPath}`;
 
   return {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "@id": `${SITE_URL}#breadcrumb`,
+    "@id": `${baseUrl}#breadcrumb`,
     itemListElement: all.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,

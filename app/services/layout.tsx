@@ -58,7 +58,7 @@ export default function ServiceLayout({ children }: Readonly<{ children: React.R
         ],
       },
       {
-        "@type": "CollectionPage",
+        "@type": ["CollectionPage", "WebPage"],
         "@id": `${canonicalUrl}#webpage`,
         url: canonicalUrl,
         name: "Our Services | Kaluna Technology",
