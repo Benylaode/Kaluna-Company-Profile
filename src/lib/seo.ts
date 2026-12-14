@@ -6,7 +6,7 @@ export const SITE_TAGLINE = BRAND.tagline;
 export const SITE_DESCRIPTION = BRAND.description;
 
 /**
- * Core 6-Pack Sitelinks Navigation for Kaluna Technology (Google SERP Sitelinks).
+ * Core Sitelinks Navigation for Kaluna Technology (Google SERP Sitelinks).
  * Descriptions are strictly 110-140 characters for optimal 2-line SERP snippets.
  */
 export const SITE_NAVIGATION_ITEMS = [
@@ -21,18 +21,6 @@ export const SITE_NAVIGATION_ITEMS = [
     href: "/services",
     description:
       "Enterprise Smart IoT System architecture, industrial automation, fleet telemetry, and edge computing hardware integration services.",
-  },
-  {
-    name: "Packages",
-    href: "/packages",
-    description:
-      "Transparent Smart IoT deployment packages, fleet telemetry pricing tiers, and custom edge hardware integration plans for enterprises.",
-  },
-  {
-    name: "Blog",
-    href: "/blog",
-    description:
-      "Read technical insights, architecture guides, and industry playbooks on Smart IoT, MQTT telemetry, and industrial edge computing.",
   },
   {
     name: "Who We Are",

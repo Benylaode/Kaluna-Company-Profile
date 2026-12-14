@@ -1,10 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import Navbar from "../../src/components/Navbar";
 import Footer from "../../src/components/Footer";
 import CTAW from "../../src/components/CTAW";
 import { getTeam } from "../../src/lib/actions";
-import { slugify } from "@/lib/seo/blog";
 import { BackgroundArtwork } from "@/src/components/ServiceHeroBanner";
 import WhoWeAreProblemWeSolve from "@/src/components/WhoWeAreProblemWeSolve";
 
@@ -634,26 +632,22 @@ const expertise = [
           <h2 className="text-[24px] md:text-[30px] font-[550] mb-6 md:mb-8 text-[#0D0D0D]">Expert Behind The Works</h2>
 
           <div className="flex flex-wrap justify-start gap-4 md:gap-6 lg:gap-8">
-            {team.map((member) => {
-              const memberSlug = slugify(member.full_name);
-              return (
+            {team.map((member) => (
               <div 
                 key={member.id} 
                 className="flex flex-col w-[calc(50%-8px)] md:w-[calc(25%-18px)] lg:w-[calc(25%-24px)]"
               >
-                <Link href={`/who-we-are/${memberSlug}`} className="block w-full aspect-[3/2] rounded-[12px] overflow-hidden mb-3 bg-gray-200 shadow-sm hover:opacity-95 transition-opacity">
+                <div className="w-full aspect-[3/2] rounded-[12px] overflow-hidden mb-3 bg-gray-200 shadow-sm">
                   <img
                     src={member.image_url}
                     alt={member.full_name}
                     className="w-full h-full object-cover object-top"
                     style={{ objectPosition: "top center" }}
                   />
-                </Link>
+                </div>
                 <div className="flex justify-between items-start gap-1">
                   <div className="flex flex-col">
-                    <Link href={`/who-we-are/${memberSlug}`} className="hover:text-[#1E88E5] transition-colors">
-                      <h3 className="font-bold text-sm md:text-base text-[#0D2342] leading-tight mb-1">{member.full_name}</h3>
-                    </Link>
+                    <h3 className="font-bold text-sm md:text-base text-[#0D2342] leading-tight mb-1">{member.full_name}</h3>
                     <span className="text-[10px] md:text-[11px] font-semibold text-gray-500 uppercase tracking-wide">{member.position}</span>
                   </div>
                   <a href={member.linkedin_url} target="_blank" rel="noreferrer" className="w-6 h-6 md:w-7 md:h-7 shrink-0 bg-[#0D2342] text-white rounded-full flex items-center justify-center hover:bg-[#299EED] transition-colors mt-0.5 shadow-sm">
@@ -663,8 +657,7 @@ const expertise = [
                   </a>
                 </div>
               </div>
-              );
-            })}
+            ))}
           </div>
         </div>
       </section>

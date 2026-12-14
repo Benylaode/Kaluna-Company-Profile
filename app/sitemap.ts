@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getWorks, getTeam } from "../src/lib/actions";
+import { getWorks } from "../src/lib/actions";
 import { SITE_URL, SITE_NAVIGATION_ITEMS } from "../src/lib/seo";
-import { getAllBlogPosts, getAllBlogTags, slugify } from "../lib/seo/blog";
 
-// Regenerate hourly so newly added works or team members show up without a redeploy.
+// Regenerate hourly so newly added works show up without a redeploy.
 export const revalidate = 3600;
 
 function toAbsoluteUrl(src: string): string {
@@ -52,42 +51,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Keep shipping static routes if DB is unavailable at build time.
   }
 
-  const blogPostRoutes: MetadataRoute.Sitemap = getAllBlogPosts().map(
-    (post) => ({
-      url: `${SITE_URL}/blog/${post.slug}`,
-      lastModified: new Date(post.updatedAt || post.publishedAt),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-      images: [toAbsoluteUrl(post.coverImage)],
-    })
-  );
-
-  const blogTagRoutes: MetadataRoute.Sitemap = getAllBlogTags().map((tag) => ({
-    url: `${SITE_URL}/blog/tag/${tag}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
-
-  let teamRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const team = await getTeam();
-    teamRoutes = team.map((member) => ({
-      url: `${SITE_URL}/who-we-are/${slugify(member.full_name)}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    }));
-  } catch {
-    // Keep shipping static routes if DB is unavailable at build time.
-  }
-
-  return [
-    ...homeRoute,
-    ...pillarRoutes,
-    ...workRoutes,
-    ...blogPostRoutes,
-    ...blogTagRoutes,
-    ...teamRoutes,
-  ];
+  return [...homeRoute, ...pillarRoutes, ...workRoutes];
 }

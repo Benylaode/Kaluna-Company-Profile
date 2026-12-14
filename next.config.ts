@@ -70,11 +70,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/pricing",
-        destination: "/packages",
-        permanent: true,
-      },
-      {
         source: "/work",
         destination: "/works",
         permanent: true,
@@ -87,11 +82,6 @@ const nextConfig: NextConfig = {
       {
         source: "/about",
         destination: "/who-we-are",
-        permanent: true,
-      },
-      {
-        source: "/insights",
-        destination: "/blog",
         permanent: true,
       },
     ];

@@ -88,22 +88,8 @@ export default function WhyKaluna() {
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-sm font-medium">
           <Link
-            href="/packages"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0E2A54] px-5 py-2.5 text-white transition-colors hover:bg-[#1B4A8B]"
-          >
-            <span>Explore Packages</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#D7E6F8] bg-[#F8FBFF] px-5 py-2.5 text-[#0E2A54] transition-colors hover:border-[#299EED] hover:text-[#1E88E5]"
-          >
-            <span>Read Our Blog</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
             href="/who-we-are"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#D7E6F8] bg-white px-5 py-2.5 text-[#0E2A54] transition-colors hover:border-[#299EED] hover:text-[#1E88E5]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#D7E6F8] bg-[#F8FBFF] px-5 py-2.5 text-[#0E2A54] transition-colors hover:border-[#299EED] hover:text-[#1E88E5]"
           >
             <span>Who We Are</span>
             <ArrowRight className="w-4 h-4" />

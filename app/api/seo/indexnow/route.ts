@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { SITE_URL, submitToIndexNow } from "../../../../lib/seo/indexnow";
 import { SITE_NAVIGATION_ITEMS } from "../../../../src/lib/seo";
-import { getAllBlogPosts } from "../../../../lib/seo/blog";
 
 const canonicalUrls = [
   `${SITE_URL}/`,
@@ -12,7 +11,6 @@ const canonicalUrls = [
   `${SITE_URL}/works/myboss-logistics-fleet-management`,
   `${SITE_URL}/works/smart-machinery-telemetry`,
   `${SITE_URL}/works/smart-device-ecosystem`,
-  ...getAllBlogPosts().map((post) => `${SITE_URL}/blog/${post.slug}`),
 ];
 
 export async function POST(request: Request) {
