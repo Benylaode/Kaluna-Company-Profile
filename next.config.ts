@@ -52,10 +52,46 @@ const nextConfig: NextConfig = {
         has: [
           {
             type: "host",
+            value: "(?<subdomain>.*)\\.vercel\\.app",
+          },
+        ],
+        destination: "https://www.kalunatechnology.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
             value: "kalunatechnology.com",
           },
         ],
         destination: "https://www.kalunatechnology.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/pricing",
+        destination: "/packages",
+        permanent: true,
+      },
+      {
+        source: "/work",
+        destination: "/works",
+        permanent: true,
+      },
+      {
+        source: "/portfolio",
+        destination: "/works",
+        permanent: true,
+      },
+      {
+        source: "/about",
+        destination: "/who-we-are",
+        permanent: true,
+      },
+      {
+        source: "/insights",
+        destination: "/blog",
         permanent: true,
       },
     ];

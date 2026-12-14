@@ -1,36 +1,50 @@
-export const SITE_URL = "https://www.kalunatechnology.com";
-export const SITE_NAME = "Kaluna Technology";
-export const SITE_TAGLINE = "Smart IoT System & Industrial Telemetry Solutions";
-export const SITE_DESCRIPTION =
-  "Kaluna Technology delivers comprehensive Smart IoT Systems, industrial automation, fleet telemetry, and real-time sensor management for modern enterprises.";
+import { BRAND, SITE_URL } from "@/lib/seo/brand";
+
+export { BRAND, SITE_URL };
+export const SITE_NAME = BRAND.name;
+export const SITE_TAGLINE = BRAND.tagline;
+export const SITE_DESCRIPTION = BRAND.description;
 
 /**
- * Core Sitelinks Navigation for Kaluna Technology (Google SERP Sitelinks).
+ * Core 6-Pack Sitelinks Navigation for Kaluna Technology (Google SERP Sitelinks).
+ * Descriptions are strictly 110-140 characters for optimal 2-line SERP snippets.
  */
 export const SITE_NAVIGATION_ITEMS = [
   {
     name: "Our Works",
     href: "/works",
     description:
-      "Explore Smart IoT System case studies, MyBOS fleet telemetry deployments, and industrial automation implementations by Kaluna Technology.",
+      "Explore Smart IoT System case studies, MyBOS fleet telemetry deployments, and industrial automation projects built by Kaluna Technology.",
   },
   {
     name: "Our Services",
     href: "/services",
     description:
-      "Comprehensive Smart IoT System architecture, industrial automation, fleet telemetry, and edge computing hardware integration for enterprises.",
+      "Enterprise Smart IoT System architecture, industrial automation, fleet telemetry, and edge computing hardware integration services.",
+  },
+  {
+    name: "Packages",
+    href: "/packages",
+    description:
+      "Transparent Smart IoT deployment packages, fleet telemetry pricing tiers, and custom edge hardware integration plans for enterprises.",
+  },
+  {
+    name: "Blog",
+    href: "/blog",
+    description:
+      "Read technical insights, architecture guides, and industry playbooks on Smart IoT, MQTT telemetry, and industrial edge computing.",
   },
   {
     name: "Who We Are",
     href: "/who-we-are",
     description:
-      "Learn about Kaluna Technology, our embedded engineering team, vision, and role within the Arsalynk enterprise technology ecosystem.",
+      "Meet Kaluna Technology, our embedded engineering team, company vision, and our role within the Arsalynk enterprise ecosystem.",
   },
   {
     name: "Contact Us",
     href: "/contact",
     description:
-      "Consult with Kaluna Technology engineers on Smart IoT Systems, fleet telemetry, hardware integration, and industrial automation projects.",
+      "Consult with Kaluna Technology engineers on Smart IoT Systems, MyBOS fleet telemetry, hardware integration, and industrial automation.",
   },
 ] as const;
 
@@ -62,8 +76,8 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
 }
 
 /**
- * Membangun Schema SiteNavigationElement sebagai entitas top-level di @graph
- * untuk memandu Googlebot membentuk tampilan Sitelinks secara terstruktur.
+ * Top-level SiteNavigationElement entities in @graph (never wrapped in ItemList
+ * without ListItem) to guide Googlebot 6-Pack Sitelinks generation.
  */
 export function buildSiteNavigationElementJsonLd() {
   return SITE_NAVIGATION_ITEMS.map((item) => ({
@@ -76,34 +90,40 @@ export function buildSiteNavigationElementJsonLd() {
 }
 
 /**
- * Membangun Schema Organization & Corporation root entity dengan stable @id.
+ * Root Organization, Corporation & LocalBusiness entity with stable @id.
  */
 export function buildOrganizationJsonLd() {
   return {
-    "@type": ["Organization", "Corporation"],
+    "@type": ["Organization", "Corporation", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
-    name: SITE_NAME,
-    legalName: "PT Sinergi Muda Arsa",
-    alternateName: ["Kaluna Tech", "kalunatechnology.com", "Kaluna"],
+    name: BRAND.name,
+    legalName: BRAND.legalName,
+    alternateName: [...BRAND.alternateNames],
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/seo/kaluna-og.jpg`,
+    foundingDate: BRAND.foundingDate,
+    founder: {
+      "@type": "Organization",
+      name: BRAND.founder.name,
+      url: BRAND.founder.url,
+    },
+    image: BRAND.heroImage.url,
     logo: {
       "@type": "ImageObject",
       "@id": `${SITE_URL}/#logo`,
-      url: `${SITE_URL}/seo/kaluna-logo-square.png`,
-      contentUrl: `${SITE_URL}/seo/kaluna-logo-square.png`,
-      width: 512,
-      height: 512,
-      caption: SITE_NAME,
+      url: BRAND.logo.url,
+      contentUrl: BRAND.logo.url,
+      width: BRAND.logo.width,
+      height: BRAND.logo.height,
+      caption: BRAND.name,
     },
-    description: SITE_DESCRIPTION,
-    email: "corporate@kalunatechnology.com",
-    telephone: "+62-823-4293-9843",
+    description: BRAND.description,
+    email: BRAND.email,
+    telephone: BRAND.phone,
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: "+62-823-4293-9843",
-        email: "corporate@kalunatechnology.com",
+        telephone: BRAND.phone,
+        email: BRAND.email,
         contactType: "sales",
         areaServed: "ID",
         availableLanguage: ["Indonesian", "English"],
@@ -111,48 +131,32 @@ export function buildOrganizationJsonLd() {
     ],
     parentOrganization: {
       "@type": "Organization",
-      "@id": "https://www.arsalynk.com/#organization",
-      name: "Arsalynk",
-      legalName: "PT Sinergi Muda Arsa",
-      url: "https://www.arsalynk.com/",
+      "@id": BRAND.parentOrganization.id,
+      name: BRAND.parentOrganization.name,
+      legalName: BRAND.parentOrganization.legalName,
+      url: BRAND.parentOrganization.url,
     },
-    areaServed: [
-      {
-        "@type": "Country",
-        name: "Indonesia",
-      },
-    ],
-    sameAs: [
-      "https://www.instagram.com/kalunatechnology/",
-      "https://www.linkedin.com/company/kalunatechnology/",
-      "https://www.youtube.com/channel/UCovhihQGMo4m6IkkyUbU3bQ",
-    ],
+    areaServed: BRAND.areaServed.map((area) => ({
+      "@type": area.type,
+      name: area.name,
+    })),
+    sameAs: [...BRAND.sameAs],
     address: {
       "@type": "PostalAddress",
-      streetAddress:
-        "Menara Rajawali, 26th Floor, Jl. DR. Ide Anak Agung Gde Agung",
-      addressLocality: "Jakarta Selatan",
-      addressRegion: "DKI Jakarta",
-      postalCode: "12950",
-      addressCountry: "ID",
+      streetAddress: BRAND.address.streetAddress,
+      addressLocality: BRAND.address.addressLocality,
+      addressRegion: BRAND.address.addressRegion,
+      postalCode: BRAND.address.postalCode,
+      addressCountry: BRAND.address.addressCountry,
     },
-    knowsAbout: [
-      "Smart IoT Systems",
-      "Connected Operational IoT Ecosystem",
-      "Fleet Telemetry and Asset Tracking",
-      "Industrial Automation & Edge Computing",
-      "Smart Facility & Energy Management",
-      "Enterprise System Integration",
-      "Low-Latency MQTT Streaming",
-      "Time-Series Telemetry Analytics",
-    ],
-    serviceType: [
-      "Smart IoT System Architecture",
-      "Connected Asset & Fleet Telemetry",
-      "Industrial Automation & Edge Computing",
-      "Smart Facility & Energy Management",
-      "Real-Time Sensor & MQTT Telemetry",
-    ],
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: BRAND.geo.latitude,
+      longitude: BRAND.geo.longitude,
+    },
+    hasMap: BRAND.hasMap,
+    knowsAbout: [...BRAND.knowsAbout],
+    serviceType: [...BRAND.serviceTypes],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Kaluna Technology Services",
@@ -193,16 +197,17 @@ export function buildOrganizationJsonLd() {
 }
 
 /**
- * Membangun Schema WebSite lengkap dengan publisher dan deklarasi hasPart sitelinks.
+ * Root WebSite schema linked to #organization and mapping all 6 pillar pages via hasPart.
+ * SearchAction is intentionally omitted as there is no public ?q= search route.
  */
 export function buildWebSiteJsonLd() {
   return {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
-    name: SITE_NAME,
-    alternateName: ["Kaluna Tech", "kalunatechnology.com", "Kaluna"],
-    description: SITE_DESCRIPTION,
+    name: BRAND.name,
+    alternateName: [...BRAND.alternateNames],
+    description: BRAND.description,
     inLanguage: "en-US",
     publisher: {
       "@id": `${SITE_URL}/#organization`,

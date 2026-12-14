@@ -118,7 +118,7 @@ export default function Navbar() {
                 </Link>
                 <Link
                   href="/works"
-                  className={`rounded-full px-5 py-1.5 text-sm font-normal transition-all ${pathname === "/works" ? "bg-[#EFF6FF] text-[#1E88E5]" : "text-[#0D2342] hover:bg-gray-50"
+                  className={`rounded-full px-4 py-1.5 text-sm font-normal transition-all ${pathname.startsWith("/works") ? "bg-[#EFF6FF] text-[#1E88E5]" : "text-[#0D2342] hover:bg-gray-50"
                     }`}
                 >
                   Our Works
@@ -126,7 +126,7 @@ export default function Navbar() {
 
                 <Link
                   href="/services"
-                  className={`rounded-full px-5 py-1.5 text-sm font-normal transition-all ${
+                  className={`rounded-full px-4 py-1.5 text-sm font-normal transition-all ${
                     pathname.startsWith("/services")
                       ? "bg-[#EFF6FF] text-[#1E88E5]"
                       : "text-[#0D2342] hover:bg-gray-50"
@@ -136,8 +136,30 @@ export default function Navbar() {
                 </Link>
 
                 <Link
+                  href="/packages"
+                  className={`rounded-full px-4 py-1.5 text-sm font-normal transition-all ${
+                    pathname.startsWith("/packages")
+                      ? "bg-[#EFF6FF] text-[#1E88E5]"
+                      : "text-[#0D2342] hover:bg-gray-50"
+                  }`}
+                >
+                  Packages
+                </Link>
+
+                <Link
+                  href="/blog"
+                  className={`rounded-full px-4 py-1.5 text-sm font-normal transition-all ${
+                    pathname.startsWith("/blog")
+                      ? "bg-[#EFF6FF] text-[#1E88E5]"
+                      : "text-[#0D2342] hover:bg-gray-50"
+                  }`}
+                >
+                  Blog
+                </Link>
+
+                <Link
                   href="/who-we-are"
-                  className={`rounded-full px-5 py-1.5 text-sm font-normal transition-all ${pathname === "/who-we-are" ? "bg-[#EFF6FF] text-[#1E88E5]" : "text-[#0D2342] hover:bg-gray-50"
+                  className={`rounded-full px-4 py-1.5 text-sm font-normal transition-all ${pathname.startsWith("/who-we-are") ? "bg-[#EFF6FF] text-[#1E88E5]" : "text-[#0D2342] hover:bg-gray-50"
                     }`}
                 >
                   Who We Are
@@ -240,11 +262,35 @@ export default function Navbar() {
               Our Services
             </Link>
 
+            <Link
+              href="/packages"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center w-full px-5 py-3 rounded-xl text-base font-semibold transition-all ${
+                pathname.startsWith("/packages")
+                  ? "bg-[#EAF3FF] text-[#299EED]"
+                  : "text-[#0D2342] hover:bg-gray-100/50"
+              }`}
+            >
+              Packages
+            </Link>
+
+            <Link
+              href="/blog"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center w-full px-5 py-3 rounded-xl text-base font-semibold transition-all ${
+                pathname.startsWith("/blog")
+                  ? "bg-[#EAF3FF] text-[#299EED]"
+                  : "text-[#0D2342] hover:bg-gray-100/50"
+              }`}
+            >
+              Blog
+            </Link>
+
             {/* Who We Are Link */}
             <Link
               href="/who-we-are"
               onClick={() => setIsMobileMenuOpen(false)}
-              className={`flex items-center w-full px-5 py-3 rounded-xl text-base font-semibold transition-all ${pathname === "/who-we-are"
+              className={`flex items-center w-full px-5 py-3 rounded-xl text-base font-semibold transition-all ${pathname.startsWith("/who-we-are")
                 ? "bg-[#EAF3FF] text-[#299EED]"
                 : "text-[#0D2342] hover:bg-gray-100/50"
                 }`}

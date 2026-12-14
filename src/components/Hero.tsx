@@ -204,11 +204,12 @@ export default function Hero({ projects }: { projects?: HeroProjectData[] }) {
               />
             </Link>
 
-            <Button
-              variant="secondary"
-              label="Explore IoT Systems"
-              onClick={scrollToWorks}
-            />
+            <Link href="/works">
+              <Button
+                variant="secondary"
+                label="Explore Our Works"
+              />
+            </Link>
           </div>
         </div>
 

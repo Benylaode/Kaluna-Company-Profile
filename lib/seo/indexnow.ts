@@ -1,4 +1,6 @@
-export const SITE_URL = "https://www.kalunatechnology.com";
+import { SITE_URL } from "./brand";
+
+export { SITE_URL };
 
 export const INDEXNOW_KEY =
   process.env.INDEXNOW_KEY || "71f6c2e4a9b84d73a1c9f2056e0bd41a";

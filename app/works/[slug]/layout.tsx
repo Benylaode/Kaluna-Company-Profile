@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getWorkBySlug } from "../../../src/lib/actions";
-import JsonLd from "@/src/components/JsonLd";
-import { buildBreadcrumbJsonLd, SITE_NAME, SITE_URL } from "@/src/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
+import { BRAND, SITE_NAME, SITE_URL } from "@/src/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -76,46 +76,35 @@ export default async function WorkDetailLayout({
       : `${SITE_URL}${image.startsWith("/") ? "" : "/"}${image}`
     : `${SITE_URL}/seo/kaluna-og.jpg`;
 
-  const breadcrumb = buildBreadcrumbJsonLd([
-    { name: "Our Works", path: "/works" },
-    { name: work.title, path },
-  ]);
-
-  const data = {
-    "@context": "https://schema.org",
-    "@graph": [
-      breadcrumb,
-      {
-        "@type": "WebPage",
-        "@id": `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: `${work.title} | ${SITE_NAME}`,
-        description: work.desc,
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        about: { "@id": `${SITE_URL}/#organization` },
-        mainEntity: { "@id": `${canonicalUrl}#project` },
-        breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
-        inLanguage: "en-US",
-      },
-      {
-        "@type": "CreativeWork",
-        "@id": `${canonicalUrl}#project`,
-        url: canonicalUrl,
-        name: work.title,
-        description: work.desc,
-        image: absoluteImage,
-        genre: work.category,
-        dateCreated: work.created_at,
-        creator: { "@id": `${SITE_URL}/#organization` },
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        isPartOf: { "@id": `${SITE_URL}/works#webpage` },
-      },
-    ],
+  const creativeWorkNode = {
+    "@type": "CreativeWork",
+    "@id": `${canonicalUrl}#project`,
+    url: canonicalUrl,
+    name: work.title,
+    description: work.desc,
+    image: absoluteImage,
+    genre: work.category,
+    dateCreated: work.created_at,
+    creator: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    isPartOf: { "@id": `${SITE_URL}/works#webpage` },
   };
 
   return (
     <>
-      <JsonLd id={`work-schema-${slug}`} data={data} />
+      <SectionPageJsonLd
+        id={`work-schema-${slug}`}
+        path={path}
+        name={work.title}
+        description={work.desc || `${work.title} — ${BRAND.name}`}
+        pageType="ItemPage"
+        breadcrumbs={[
+          { name: "Our Works", path: "/works" },
+          { name: work.title, path },
+        ]}
+        mainEntityId={`${canonicalUrl}#project`}
+        extraGraph={[creativeWorkNode]}
+      />
       {children}
     </>
   );

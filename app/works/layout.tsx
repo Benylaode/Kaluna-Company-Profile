@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import JsonLd from "../../src/components/JsonLd";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
+import { BRAND } from "@/src/lib/seo";
 
-const siteUrl = "https://www.kalunatechnology.com";
-const pageTitle = "Our Works – Smart IoT Systems & Telemetry Case Studies";
+const pageTitle = "Our Works";
 const description =
-  "Explore Kaluna Technology's Smart IoT System portfolio, MyBOS fleet telemetry case studies, and industrial automation deployments.";
+  "Explore Smart IoT System case studies, MyBOS fleet telemetry deployments, and industrial automation projects built by Kaluna Technology.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -17,63 +17,41 @@ export const metadata: Metadata = {
     "Kaluna Technology Works",
   ],
   alternates: { canonical: "/works" },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
   openGraph: {
     type: "website",
     url: "/works",
-    siteName: "Kaluna Technology",
-    title: `${pageTitle} | Kaluna Technology`,
+    siteName: BRAND.name,
+    title: `${pageTitle} | ${BRAND.name}`,
     description,
-    images: [{ url: "/seo/kaluna-og.jpg", width: 1200, height: 630, alt: "Kaluna Technology Smart IoT Works and Case Studies" }],
+    images: [
+      {
+        url: BRAND.heroImage.path,
+        width: BRAND.heroImage.width,
+        height: BRAND.heroImage.height,
+        alt: `${BRAND.name} - ${pageTitle}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${pageTitle} | Kaluna Technology`,
+    title: `${pageTitle} | ${BRAND.name}`,
     description,
-    images: ["/seo/kaluna-og.jpg"],
+    images: [BRAND.heroImage.path],
   },
 };
 
-export default function WorksLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const canonicalUrl = `${siteUrl}/works`;
-  const data = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${canonicalUrl}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-          { "@type": "ListItem", position: 2, name: "Our Works", item: canonicalUrl },
-        ],
-      },
-      {
-        "@type": ["CollectionPage", "WebPage"],
-        "@id": `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: "Our Works | Kaluna Technology",
-        description,
-        isPartOf: { "@id": `${siteUrl}/#website` },
-        about: { "@id": `${siteUrl}/#organization` },
-        breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
-        inLanguage: "en-US",
-      },
-    ],
-  };
-
+export default function WorksLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <JsonLd id="works-schema" data={data} />
+      <SectionPageJsonLd
+        id="works-schema"
+        path="/works"
+        name={pageTitle}
+        description={description}
+        pageType="CollectionPage"
+      />
       {children}
     </>
   );

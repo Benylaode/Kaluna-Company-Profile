@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import JsonLd from "../../src/components/JsonLd";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
+import { BRAND, SITE_URL } from "@/src/lib/seo";
 
-const siteUrl = "https://www.kalunatechnology.com";
-const pageTitle = "Contact Us – Smart IoT & Automation Consultation";
+const pageTitle = "Contact Us";
 const description =
-  "Contact Kaluna Technology for Smart IoT System consulting, fleet telemetry, industrial automation, and enterprise hardware integration.";
+  "Consult with Kaluna Technology engineers on Smart IoT Systems, MyBOS fleet telemetry, hardware integration, and industrial automation.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -16,64 +16,42 @@ export const metadata: Metadata = {
     "Industrial Automation Jakarta",
   ],
   alternates: { canonical: "/contact" },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
   openGraph: {
     type: "website",
     url: "/contact",
-    siteName: "Kaluna Technology",
-    title: `${pageTitle} | Kaluna Technology`,
+    siteName: BRAND.name,
+    title: `${pageTitle} | ${BRAND.name}`,
     description,
-    images: [{ url: "/seo/kaluna-og.jpg", width: 1200, height: 630, alt: "Contact Kaluna Technology - Smart IoT Consultation" }],
+    images: [
+      {
+        url: BRAND.heroImage.path,
+        width: BRAND.heroImage.width,
+        height: BRAND.heroImage.height,
+        alt: `${BRAND.name} - ${pageTitle}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${pageTitle} | Kaluna Technology`,
+    title: `${pageTitle} | ${BRAND.name}`,
     description,
-    images: ["/seo/kaluna-og.jpg"],
+    images: [BRAND.heroImage.path],
   },
 };
 
-export default function ContactLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const canonicalUrl = `${siteUrl}/contact`;
-  const data = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${canonicalUrl}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-          { "@type": "ListItem", position: 2, name: "Contact Us", item: canonicalUrl },
-        ],
-      },
-      {
-        "@type": ["ContactPage", "WebPage"],
-        "@id": `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: "Contact Us | Kaluna Technology",
-        description,
-        isPartOf: { "@id": `${siteUrl}/#website` },
-        about: { "@id": `${siteUrl}/#organization` },
-        mainEntity: { "@id": `${siteUrl}/#organization` },
-        breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
-        inLanguage: "en-US",
-      },
-    ],
-  };
-
+export default function ContactLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <JsonLd id="contact-schema" data={data} />
+      <SectionPageJsonLd
+        id="contact-schema"
+        path="/contact"
+        name={pageTitle}
+        description={description}
+        pageType="ContactPage"
+        mainEntityId={`${SITE_URL}/#organization`}
+      />
       {children}
     </>
   );

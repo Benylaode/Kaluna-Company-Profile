@@ -88,6 +88,21 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/services" className="transition-colors hover:text-[#299EED]">
+                    Our Services
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/packages" className="transition-colors hover:text-[#299EED]">
+                    Packages
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog" className="transition-colors hover:text-[#299EED]">
+                    Blog
+                  </Link>
+                </li>
+                <li>
                   <Link href="/who-we-are" className="transition-colors hover:text-[#299EED]">
                     Who We Are
                   </Link>
@@ -95,11 +110,6 @@ export default function Footer() {
                 <li>
                   <Link href="/contact" className="transition-colors hover:text-[#299EED]">
                     Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services" className="transition-colors hover:text-[#299EED]">
-                    Our Services
                   </Link>
                 </li>
                 <li className="group">

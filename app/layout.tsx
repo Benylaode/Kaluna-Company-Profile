@@ -5,6 +5,7 @@ import WhatsAppButton from "../src/components/WhatsAppButton";
 import WebKitBackgroundPreloader from "../src/components/WebKitBackgroundPreloader";
 import JsonLd from "../src/components/JsonLd";
 import {
+  BRAND,
   SITE_URL,
   SITE_NAME,
   SITE_TAGLINE,
@@ -62,12 +63,14 @@ export const metadata: Metadata = {
     },
   ],
 
-  creator: "Kaluna Technology",
-  publisher: "PT SINERGI MUDA ARSA (ARSALYNK)",
+  creator: BRAND.name,
+  publisher: `${BRAND.legalName.toUpperCase()} (${BRAND.parentOrganization.name.toUpperCase()})`,
 
-  // NOTE: no canonical here. A root-level canonical is inherited by every
-  // child route that does not override it and would point it to the homepage.
-  // The homepage canonical lives in app/page.tsx.
+  alternates: {
+    canonical: "/",
+  },
+
+  manifest: "/manifest.webmanifest",
 
   robots: {
     index: true,
@@ -119,17 +122,17 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
-      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
-      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/seo/kaluna-logo-square.png", sizes: "512x512", type: "image/png" },
+      { url: BRAND.favicon.png48, sizes: "48x48", type: "image/png" },
+      { url: BRAND.favicon.png96, sizes: "96x96", type: "image/png" },
+      { url: BRAND.favicon.png192, sizes: "192x192", type: "image/png" },
+      { url: BRAND.favicon.svg, type: "image/svg+xml" },
+      { url: BRAND.favicon.ico, sizes: "any" },
+      { url: BRAND.logo.path, sizes: "512x512", type: "image/png" },
     ],
     apple: [
-      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+      { url: BRAND.favicon.apple, sizes: "180x180", type: "image/png" },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: BRAND.favicon.ico,
   },
 
   formatDetection: {
