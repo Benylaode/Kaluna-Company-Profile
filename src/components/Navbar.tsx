@@ -149,7 +149,6 @@ export default function Navbar() {
             <div className="hidden md:flex justify-end">
               <Link
                 href="/contact"
-                onClick={(e) => handleContactClick(e)}
                 className="group flex items-center rounded-full bg-[#0D2342] py-1 pl-4 pr-1 text-white transition-all duration-300 hover:bg-[#163A70]"
               >
                 <span className="mr-2.5 text-[13px] font-normal">Contact Us</span>
@@ -259,9 +258,7 @@ export default function Navbar() {
           {/* Contact Us Button */}
           <Link
             href="/contact"
-            onClick={(e) =>
-              handleContactClick(e, () => setIsMobileMenuOpen(false))
-            }
+            onClick={() => setIsMobileMenuOpen(false)}
             className="group flex h-14 w-full items-center justify-between gap-4 rounded-full bg-[#0E2A54] py-2 pl-8 pr-2 text-white shadow-md transition hover:bg-[#163A70]"
           >
             <span className="text-sm font-medium tracking-[0.02em] text-white">Contact Us</span>

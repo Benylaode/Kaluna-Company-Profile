@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "../src/lib/seo";
+import { SITE_URL } from "@/lib/seo/brand";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,12 +7,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/*", "/crm"],
+        disallow: ["/api/", "/crm"],
       },
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/api/*", "/crm"],
+        disallow: ["/api/", "/crm"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

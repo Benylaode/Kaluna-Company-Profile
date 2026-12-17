@@ -14,7 +14,7 @@ import { FaXTwitter } from "react-icons/fa6";
 const socials = [
   {
     label: "Instagram",
-    href: "https://www.instagram.com/kalunatechnology?igsh=emYxbnkydmR5Mnd1",
+    href: "https://www.instagram.com/kalunatechnology/",
     icon: (
       <Image
         src="/image/instagram_icon.svg"

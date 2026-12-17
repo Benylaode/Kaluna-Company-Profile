@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getWorks } from "../src/lib/actions";
-import { SITE_URL, SITE_NAVIGATION_ITEMS } from "../src/lib/seo";
+import { BRAND, SITE_URL } from "@/lib/seo/brand";
+import { SITE_NAVIGATION_ITEMS } from "../src/lib/seo";
 
 // Regenerate hourly so newly added works show up without a redeploy.
 export const revalidate = 3600;
@@ -19,6 +20,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [
+        BRAND.heroImage.url,
+        BRAND.logo.url,
+        toAbsoluteUrl("/image/iot/scalable-systems-iot.webp"),
+      ],
     },
   ];
 
@@ -28,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
+      images: [BRAND.heroImage.url],
     })
   );
 

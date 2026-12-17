@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 import { BRAND } from "@/src/lib/seo";
 
 const pageTitle = "Our Works";
@@ -43,16 +42,5 @@ export const metadata: Metadata = {
 export default function WorksLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <>
-      <SectionPageJsonLd
-        id="works-schema"
-        path="/works"
-        name={pageTitle}
-        description={description}
-        pageType="CollectionPage"
-      />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

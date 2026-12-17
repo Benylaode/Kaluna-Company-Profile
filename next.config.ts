@@ -80,8 +80,28 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/projects",
+        destination: "/works",
+        permanent: true,
+      },
+      {
         source: "/about",
         destination: "/who-we-are",
+        permanent: true,
+      },
+      {
+        source: "/about-us",
+        destination: "/who-we-are",
+        permanent: true,
+      },
+      {
+        source: "/contact-us",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/pricing",
+        destination: "/services",
         permanent: true,
       },
     ];

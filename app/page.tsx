@@ -16,15 +16,46 @@ import CTA from '../src/components/CTA';
 import { getWorks, getTestimonials } from '../src/lib/actions';
 import JsonLd from '../src/components/JsonLd';
 import {
+  BRAND,
   SITE_URL,
   SITE_NAME,
   SITE_TAGLINE,
   SITE_DESCRIPTION,
 } from '../src/lib/seo';
 
+const homeTitle = `${BRAND.name} | ${BRAND.tagline}`;
+
 export const metadata: Metadata = {
+  title: {
+    absolute: homeTitle,
+  },
+  description: BRAND.description,
   alternates: {
     canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    alternateLocale: ['id_ID'],
+    url: '/',
+    siteName: BRAND.name,
+    title: homeTitle,
+    description: BRAND.description,
+    images: [
+      {
+        url: BRAND.heroImage.path,
+        width: BRAND.heroImage.width,
+        height: BRAND.heroImage.height,
+        alt: BRAND.heroImage.alt,
+        type: 'image/jpeg',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: homeTitle,
+    description: BRAND.description,
+    images: [BRAND.heroImage.path],
   },
 };
 

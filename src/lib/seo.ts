@@ -65,7 +65,7 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
 
 /**
  * Top-level SiteNavigationElement entities in @graph (never wrapped in ItemList
- * without ListItem) to guide Googlebot 6-Pack Sitelinks generation.
+ * without ListItem) to guide Googlebot 4-Pack Sitelinks generation.
  */
 export function buildSiteNavigationElementJsonLd() {
   return SITE_NAVIGATION_ITEMS.map((item) => ({
@@ -185,7 +185,7 @@ export function buildOrganizationJsonLd() {
 }
 
 /**
- * Root WebSite schema linked to #organization and mapping all 6 pillar pages via hasPart.
+ * Root WebSite schema linked to #organization and mapping all 4 pillar pages via hasPart.
  * SearchAction is intentionally omitted as there is no public ?q= search route.
  */
 export function buildWebSiteJsonLd() {

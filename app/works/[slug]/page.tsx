@@ -32,6 +32,8 @@ import ResultImpactInteractive from "../../../src/components/ResultImpactInterac
 import OverviewGallerySlider from "../../../src/components/OverviewGallerySlider";
 import db from "../../../src/lib/db";
 import { getWorks } from "../../../src/lib/actions";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
+import { BRAND, SITE_URL } from "@/lib/seo/brand";
 
 // ==========================================
 // 1. INTERFACE DATA
@@ -343,8 +345,8 @@ export async function generateMetadata({
   }
 
   const title = `${project.title} | Case Study`;
-  const description = project.desc || `Explore how Kaluna Technology built ${project.title} for ${project.client}.`;
-  const heroImage = project.images?.[0] || "/seo/kaluna-og.jpg";
+  const description = project.desc || `Explore how ${BRAND.name} built ${project.title} for ${project.client}.`;
+  const heroImage = project.images?.[0] || BRAND.heroImage.path;
 
   return {
     title,
@@ -353,7 +355,7 @@ export async function generateMetadata({
       project.title,
       project.client,
       project.category,
-      "Kaluna Technology Case Study",
+      `${BRAND.name} Case Study`,
       "Smart IoT Case Study",
       "Industrial Telemetry & Automation",
     ],
@@ -374,8 +376,8 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       url: `/works/${slug}`,
-      siteName: "Kaluna Technology",
-      title: `${project.title} | Kaluna Technology Case Study`,
+      siteName: BRAND.name,
+      title: `${project.title} | ${BRAND.name} Case Study`,
       description,
       images: [
         {
@@ -388,7 +390,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} | Kaluna Technology`,
+      title: `${project.title} | ${BRAND.name}`,
       description,
       images: [heroImage],
     },
@@ -461,8 +463,53 @@ export default async function CaseStudyPage({
   const showcaseImage =
     project.showcase?.image_url || project.images[1] || heroImage;
 
+  const canonicalPath = `/works/${slug}`;
+  const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  const absoluteHeroImage = heroImage
+    ? /^https?:\/\//i.test(heroImage)
+      ? heroImage
+      : `${SITE_URL}${heroImage.startsWith("/") ? "" : "/"}${heroImage}`
+    : BRAND.heroImage.url;
+  const caseStudyDescription =
+    project.desc ||
+    `Explore how ${BRAND.name} built ${project.title} for ${project.client}.`;
+
+  const caseStudyNode = {
+    "@type": ["CreativeWork", "Article"],
+    "@id": `${canonicalUrl}#case-study`,
+    headline: project.title,
+    name: project.title,
+    description: caseStudyDescription,
+    url: canonicalUrl,
+    image: absoluteHeroImage,
+    genre: project.category,
+    datePublished: project.created_at || `${year}-01-01`,
+    author: { "@id": `${SITE_URL}/#organization` },
+    creator: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    mainEntityOfPage: { "@id": `${canonicalUrl}#webpage` },
+    about: {
+      "@type": "Thing",
+      name: `${project.category} for ${project.client}`,
+    },
+    inLanguage: "en-US",
+  };
+
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#FAFAFA] font-sans text-[#0E2A54]">
+      <SectionPageJsonLd
+        id="work-detail-schema"
+        path={canonicalPath}
+        name={project.title}
+        description={caseStudyDescription}
+        pageType="ItemPage"
+        breadcrumbs={[
+          { name: "Our Works", path: "/works" },
+          { name: project.title, path: canonicalPath },
+        ]}
+        mainEntityId={`${canonicalUrl}#case-study`}
+        extraGraph={[caseStudyNode]}
+      />
       <Navbar />
 
       {/* =====================================
